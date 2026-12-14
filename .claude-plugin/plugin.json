@@ -1,0 +1,11 @@
+{
+  "name": "maluos-github-setup",
+  "version": "0.1.0",
+  "description": "Gives an organization its own GitHub repository for its MaluOS system: /srv/apps becomes one private repository holding every installed module and a copy of the kernel, detached from the maludb source repositories (not forks), with each module's upstream commit on record. Modules installed later are added the same way; a new server can be rebuilt from the repository. One confirmation; every step is a small reviewed script and safe to repeat.",
+  "author": {
+    "name": "Edward Honour"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/maludb/maluos-github-setup",
+  "keywords": ["maluos", "maludb", "github", "git", "repository", "setup", "modules", "restore"]
+}

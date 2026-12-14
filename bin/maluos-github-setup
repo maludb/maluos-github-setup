@@ -1,0 +1,15 @@
+#!/bin/bash
+# maluos-github-setup: start Claude Code on this server with this plugin loaded. Run as the operator, not as root.
+#
+#   maluos-github-setup                       set up the organization's repository, or bring it up to date (/github-setup)
+#   maluos-github-setup /github-add-module    a module installed since
+#   maluos-github-setup /github-save          commit and push what changed
+#   maluos-github-setup /github-check         the state report only
+#   maluos-github-setup --shell               Claude Code with the plugin loaded, no skill started
+set -euo pipefail
+ROOT=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+export PATH="$HOME/.local/bin:$PATH"
+[ "$(id -u)" -ne 0 ] || { echo "run this as the operator account, not as root; the scripts elevate themselves" >&2; exit 1; }
+command -v claude >/dev/null 2>&1 || { echo "Claude Code is not installed for $(id -un): curl -fsSL https://claude.ai/install.sh | bash" >&2; exit 1; }
+if [ "${1:-}" = "--shell" ]; then exec claude --plugin-dir "$ROOT"; fi
+exec claude --plugin-dir "$ROOT" "${1:-/github-setup}"

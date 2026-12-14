@@ -1,0 +1,8 @@
+# maluos-github-setup: the operator's account runs this plugin's three root scripts without a password, so
+# Claude Code can call them (its shell has no terminal to answer sudo's prompt). They are the whole privileged
+# surface: own.sh (the operator becomes the owner of /srv/apps and the modules' code), kernel-sync.sh (copies
+# /var/www to /srv/apps/kernel) and restore-apply.sh (copies kernel/ back over /var/www, runs the kernel's
+# installer for a module). They live in a root-owned directory (bootstrap.sh installs it and substitutes the
+# path). Members of the sudo group already have full sudo; this rule only removes the password prompt for
+# exactly these files.
+%sudo ALL=(root) NOPASSWD: @PLUGIN_ROOT@/scripts/own.sh, @PLUGIN_ROOT@/scripts/kernel-sync.sh, @PLUGIN_ROOT@/scripts/restore-apply.sh
